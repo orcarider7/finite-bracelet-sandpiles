@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this research note and its verification code. The README cites the original research."
+title: "Exact stabilization probabilities on finite bracelet sandpiles"
+type: software
+authors:
+  - family-names: Sun
+    given-names: Yingbo
+    website: "https://github.com/orcarider7"
+repository-code: "https://github.com/orcarider7/finite-bracelet-sandpiles"
+url: "https://github.com/orcarider7/finite-bracelet-sandpiles"
