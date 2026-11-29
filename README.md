@@ -2,6 +2,8 @@
 
 Fey, Levine and Wilson studied a cycle with each edge doubled, which they called the *bracelet*. Their bracelet calculation gives the infinite-bracelet threshold density (about 2.496608) and stationary density (2.5). Their proof groups grains into mobile pairs and a fixed remainder at each vertex. Here we use that reduction to answer a finite-size question. If exactly eight grains are independently dropped at uniformly chosen vertices of a four-site bracelet with no sink, what is the probability of stabilization? The exact answer is **1879/2048**. [Original paper, Section III](https://doi.org/10.1103/PhysRevE.82.031121) · [Author's open manuscript](https://arxiv.org/abs/1001.3401)
 
+The [critical-window extension](critical-window.md) proves a Gaussian stabilization law when the total number of grains lies within order $\sqrt n$ of the threshold on an $n$-vertex cycle. It also gives the leading contribution from configurations with exactly $n$ mobile blocks. It applies to every fixed edge multiplicity of at least two. [Technical review record](REVIEW.md)
+
 ## Finite experiment
 
 Start from an empty cycle of $n\ge3$ vertices numbered $0,\ldots,n-1$. With $b$ parallel edges between each neighboring pair, a vertex with at least $2b$ grains can send $b$ to each neighbor. All grains stay on the cycle. Every one of the $n^t$ sequences of $t$ deposited grains has equal probability. This is also independent, identically distributed Poisson initial occupancy conditioned on its total $t$. The bracelet in the paper has $b=2$.
