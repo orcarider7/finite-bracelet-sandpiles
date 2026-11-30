@@ -1,0 +1,220 @@
+\documentclass[ECP,preprint]{ejpecp}
+
+\SHORTTITLE{The stabilization tie on bracelet sandpiles}
+\TITLE{The stabilization tie in the critical window of a finite bracelet sandpile}
+\AUTHORS{Yingbo~Sun\footnote{Independent researcher, Toronto, Canada.}\orcid{0009-0008-0336-9686}}
+\KEYWORDS{fixed-energy sandpile ; chip-firing ; occupancy ; local limit theorem}
+\AMSSUBJ{60F05 ; 60C05 ; 82C20}
+
+\ABSTRACT{We consider a sinkless cycle with $b\ge2$ parallel edges between each pair of neighbors. Exactly $t$ grains are placed independently and uniformly on the $n$ vertices. Stabilization at the capacity of $n$ mobile blocks is decided by a cyclic residue. For positive grain densities bounded away from zero and infinity, the joint law of the residue and block count is exponentially close, in each cell, to the product of the uniform law and the block-count law. In the critical window a conditional local limit theorem gives an explicit leading term of order $n^{-3/2}$ for the contribution of the tie to the stabilization probability. It also gives the Gaussian limiting law for the number of grains at the first failure to stabilize.}
+
+\begin{document}
+\maketitle
+\section{Introduction}
+
+In the fixed-energy sandpile, topplings redistribute grains without removing them. Fey, Levine and Wilson studied the bracelet graph, a cycle with doubled edges. They reduced its dynamics to mobile pairs and determined the critical density of the infinite bracelet \cite[Section~III]{FLW}. Fey and Meester discuss the same density as a limit of stabilizability thresholds for product-Poisson heights \cite{FM}. We study a finite bracelet with no sink at a fixed total number of randomly placed grains. The case of $b$ parallel edges uses the same block reduction, with $b$ grains per mobile block.
+
+For the ordinary cycle, the total block count decides stabilization away from capacity. The two strict inequalities are cases of the finite chip-firing threshold bounds of Bj\"orner, Lov\'asz and Shor \cite{BLS}. At capacity the cyclic weighted sum of the block counts enters. This invariant and the corresponding integral Laplacian criterion are classical \cite{CDVV,CPT}. Classical conditional limit theory applies to the total block count \cite{Holst,Janson,QR}. In particular, for doubled edges its Gaussian limit follows from the Ehrenfest-chain limit of Balaji, Mahmoud and Tong \cite{BMT}. Here we estimate the joint probabilities of the cyclic residue and the block count. This gives the contribution of the specific residue required to stabilize at capacity.
+
+\section{Model and results}
+
+Fix an integer $b\ge2$ and let $n\ge3$. Number the vertices $0,\ldots,n-1$ modulo $n$. A height of at least $2b$ allows a vertex to send $b$ grains to each neighbor. Start with $t$ independent uniform deposits and write the resulting height at vertex $j$ as $h_j=b y_j+r_j$ with $0\le r_j<b$. Let
+\[
+ K=\sum_{j=0}^{n-1}y_j,
+ \qquad M=\sum_{j=0}^{n-1} j y_j\bmod n,
+ \qquad r_\star=\frac{n(n-1)}2\bmod n.
+\]
+Write $\mathbb P_{n,t}$ for the deposit law and $S$ for the event that the configuration stabilizes.
+
+\begin{theorem}\label{thm:joint}
+Fix $0<a<A<\infty$. There are $C,c>0$, depending on $a,A,b$, such that for $t/n\in[a,A]$, all integers $k$ and all residues $r\bmod n$,
+\begin{equation}\label{eq:joint}
+ \left|\mathbb P_{n,t}(K=k,M=r)-\frac1n\mathbb P_{n,t}(K=k)\right|
+ \le C\sqrt n\,e^{-cn}.
+\end{equation}
+In particular,
+\[
+ \mathbb P_{n,t}(S)=\mathbb P_{n,t}(K<n)
+        +\frac{\mathbb P_{n,t}(K=n)}{n}+O(\sqrt n\,e^{-cn}).
+\]
+\end{theorem}
+
+For a Poisson random variable $H$ of mean $\lambda$, define
+\[
+ \begin{aligned}
+ \mu_b(\lambda)&=\mathbb E_\lambda\lfloor H/b\rfloor,
+ &\mu_b(\lambda_b)&=1,\\
+ q_b&=\mathbb P_{\lambda_b}(H\equiv b-1\bmod b),
+ &\sigma_b^2&=\operatorname{Var}_{\lambda_b}(\lfloor H/b\rfloor)
+              -\lambda_b q_b^2.
+ \end{aligned}
+\]
+The equation defining $\lambda_b$ has a unique solution and $\sigma_b^2>0$, as shown below. Let $\phi$ and $\Phi$ be the standard normal density and distribution function.
+
+\begin{theorem}\label{thm:window}
+Let $t=t_n(x)=\lfloor n\lambda_b+x\sqrt n\rfloor$. For every bounded interval of $x$, the following estimates hold uniformly as $n\to\infty$.
+\begin{enumerate}
+\item There is $c>0$ such that, uniformly in $r\bmod n$,
+\[
+ \mathbb P_{n,t}(M=r\mid K=n)=\frac1n+O(ne^{-cn}).
+\]
+\item The stabilization probability and its tie contribution satisfy
+\begin{align}
+ \mathbb P_{n,t}(S)&=\Phi(-xq_b/\sigma_b)+o(1),\label{eq:cdf}\\
+ n^{3/2}\bigl[\mathbb P_{n,t}(S)-\mathbb P_{n,t}(K<n)\bigr]
+   &=\frac{\phi(xq_b/\sigma_b)}{\sigma_b}+o(1).
+ \label{eq:tie}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+The reference probability in \eqref{eq:tie} is the exact finite-$n$ probability $\mathbb P_{n,t}(K<n)$. In the doubled-edge case, $\lambda_2\simeq2.49660809$ agrees with the infinite-bracelet value in \cite{FLW}, while $\sigma_2/q_2\simeq0.50328779$. At $(n,b,t)=(4,2,8)$, $8320$ ordered placements have $K=4$ and $2912$ of those have $M=r_\star$. The conditional probability is $7/20$. The total stabilization probability there is $1879/2048$ \cite{Code}.
+
+\begin{corollary}\label{cor:hit}
+Under successive independent uniform deposits, let $D_n$ be the first deposit count at which the configuration fails to stabilize. Then
+\[
+ \frac{D_n-n\lambda_b}{\sqrt n}
+ \ \Longrightarrow\ N(0,\sigma_b^2/q_b^2).
+\]
+\end{corollary}
+
+\section{Deterministic stabilization criterion}
+
+\begin{lemma}\label{lem:criterion}
+The event $S$ is the disjoint union of $\{K<n\}$ and $\{K=n,\ M=r_\star\}$.
+\end{lemma}
+
+\begin{proof}
+The remainders are fixed by toppling. At the block level, a vertex with at least two blocks sends one to each neighbor. A stable block vector has entries in $\{0,1\}$, so $K>n$ precludes stabilization. At $K=n$, the only stable vector is $\mathbf 1$. Each toppling preserves $M$.
+
+For sufficiency at $K=n$, put $z=y-\mathbf 1$ and $(\Delta u)_j=2u_j-u_{j-1}-u_{j+1}$. Given $\sum_j z_j=0$, the equation $\Delta u=z$ has an integral solution precisely when $\sum_j jz_j=0\bmod n$. Indeed, with $g_j=u_j-u_{j-1}$ one needs $g_{j+1}=g_j-z_j$. These differences are periodic, and summing them gives $n g_0+\sum_j j z_j$. The congruence lets us choose an integer $g_0$ making this sum zero, so the differences integrate to a periodic integer vector $u$. Add a constant to ensure $u_j\ge0$ for every $j$.
+
+More generally, if $u\ge0$ is integral and $y-\Delta u$ is at most one at every site, any legal sequence is bounded by $u$. At the first attempted excess firing at $j$, that site has fired $u_j$ times and its neighbors have fired at most their entries, so its block count is at most $(y-\Delta u)_j\le1$. This also proves monotonicity under coordinatewise removal of blocks. If $K<n$, augment $y$ by $n-K$ blocks, choosing the last block's site so that the resulting residue is $r_\star$. The augmented configuration stabilizes and hence so does $y$.
+\end{proof}
+
+\section{Probabilistic estimates}
+
+\subsection{Conditioning the block count}
+
+Put $\lambda_n=t/n$. Let $H_j$ be independent Poisson random variables of mean $\lambda_n$ and $Y_j=\lfloor H_j/b\rfloor$. Until we condition on $T=\sum_jH_j=t$, write $\mathbb P$ for their independent law, and use $K=\sum_jY_j$ and $M=\sum_j jY_j\bmod n$. The conditional law of $(H_j)_j$ given $T=t$ is the occupancy law $\mathbb P_{n,t}$. Poisson differentiation gives
+\[
+ \mu_b'(\lambda)
+ =\mathbb E_\lambda[\lfloor(H+1)/b\rfloor-\lfloor H/b\rfloor]
+ =\mathbb P_\lambda(H\equiv b-1\bmod b),\qquad
+ \operatorname{Cov}_\lambda(H,\lfloor H/b\rfloor)=\lambda\mu_b'(\lambda).
+\]
+Since $\mu_b(0)=0$, $\mu_b'(\lambda)>0$ for $\lambda>0$, and
+$\mu_b(\lambda)\ge(\lambda-b+1)/b$, the critical mean exists and is unique. The support of $(H_j,Y_j)$ contains $(0,0),(1,0),(b,1)$. It therefore has positive definite covariance and full lattice span. In particular, the Schur complement of the grain variance $\lambda_b$ in its covariance matrix at $\lambda_b$ is $\sigma_b^2>0$.
+
+Let $\Sigma$ be that covariance matrix, $g_\Sigma$ the corresponding centered Gaussian density, and
+$z_k=(k-n\mu_b(\lambda_n))/\sqrt n$. The bivariate lattice local limit estimate needed here is
+\begin{equation}\label{eq:local}
+ n\,\mathbb P(T=t,K=k)=g_\Sigma(0,z_k)+o(1),
+\end{equation}
+uniformly in integers $k$ and in bounded $x$ intervals. For completeness, the three support points force the uncentered characteristic function to have modulus one only at zero on the two-dimensional torus. Off a fixed small neighborhood of zero its modulus is uniformly at most some $\rho<1$ for Poisson means near $\lambda_b$. Inside the neighborhood a Taylor expansion of the centered function gives the modulus bound $\exp(-c_0\lVert(u,v)\rVert^2)$ for some $c_0>0$, using the uniformly positive covariance and uniformly bounded third moments. On rescaling Fourier variables by $\sqrt n$, the $n$th power converges on each compact set to $\exp(-\tfrac12 (u,v)\Sigma(u,v)^{\mathsf T})$, uniformly in bounded $x$ intervals because $\lambda_n\to\lambda_b$ uniformly. The rescaled integral outside the small neighborhood is $O(n\rho^n)$. Dominated convergence on the remaining domain gives convergence in $L^1$, so inversion gives the error in \eqref{eq:local} uniformly in its lattice phase.
+
+By Stirling's formula, $\mathbb P(T=t)\sim(2\pi n\lambda_b)^{-1/2}$ uniformly in bounded $x$ intervals. Dividing \eqref{eq:local} by this quantity yields, with the same uniformity in $k$ and $x$,
+\begin{equation}\label{eq:condlocal}
+ \sqrt n\,\mathbb P_{n,t}(K=k)=\sigma_b^{-1}\phi(z_k/\sigma_b)+o(1).
+\end{equation}
+Summing on bounded intervals of $z_k$ gives Gaussian interval probabilities by Riemann sums. Taking large intervals makes the omitted tail probabilities uniformly small because the Gaussian density integrates to one. Taylor expansion gives $n\mu_b(\lambda_n)=n+xq_b\sqrt n+O(1)$ on each bounded $x$ interval, including the effect of rounding $t$ down. Thus the strict probability tends uniformly to $\Phi(-xq_b/\sigma_b)$, and \eqref{eq:condlocal} at $k=n$ gives the tie mass to leading order.
+
+\subsection{The joint residue estimate and the critical window}\label{sec:residue}
+
+Let $p_h=\mathbb P(H_j=h)$ and $f(u,v)=\mathbb E e^{i(uH_j+vY_j)}$. In $|f|^2$, compare each pair of atoms to its contribution at zero, retaining the deficit from the pair $(H_j=0,H_j=b)$:
+\[
+ |f(u,v)|^2\le1-2p_0p_b[1-\cos(bu+v)],\qquad
+ |f(u,v)|\le e^{-p_0p_b[1-\cos(bu+v)]}.
+\]
+For each nonzero character $\ell\bmod n$, Fourier inversion for $(T,K)$ with the character $e^{2\pi i\ell M/n}$ inserted uses the product
+\[
+ \prod_{j=0}^{n-1}f(u,v+2\pi\ell j/n).
+\]
+The $n$ cosines in the product bound sum to zero because $\sum_j e^{2\pi i\ell j/n}=0$. Thus the integral coefficient at any $(t,k)$ for every nonzero $\ell$ has modulus at most $e^{-np_0 p_b}$, since the integrals have normalized measure. Inverting also in the residue gives
+\begin{equation}\label{eq:exp}
+ \left|\mathbb P(M=r,T=t,K=k)-\frac1n\mathbb P(T=t,K=k)\right|
+ \le e^{-np_0p_b}.
+\end{equation}
+Here the factor $1/n$ in the finite Fourier inversion bounds the sum of the $n-1$ nontrivial terms. Moving the contents of vertex $j$ to $j+1$ for all $j$ adds $k$ to $M$ modulo $n$ when $K=k$. Thus cyclic symmetry gives exact uniformity when $\gcd(k,n)=1$. At the tie the shift fixes $M$. Character cancellation in \eqref{eq:exp} works for every $n$, including composite $n$.
+
+For $t/n\in[a,A]$, the product $p_0p_b$ is bounded below by a positive constant and $\mathbb P(T=t)$ is bounded below by a positive constant times $n^{-1/2}$. Dividing \eqref{eq:exp} by this last probability proves \eqref{eq:joint}. By Lemma~\ref{lem:criterion}, $\mathbb P_{n,t}(S)-\mathbb P_{n,t}(K<n)$ is the single joint probability at $(k,r)=(n,r_\star)$. Applying \eqref{eq:joint} to that pair gives the stabilization formula in Theorem~\ref{thm:joint}.
+
+In the critical window, \eqref{eq:local} bounds $\mathbb P(T=t,K=n)$ below by a positive constant times $1/n$ uniformly on each bounded $x$ interval. Dividing \eqref{eq:exp} by this joint probability proves the conditional residue estimate in Theorem~\ref{thm:window}. Finally,
+\[
+ \mathbb P_{n,t}(S)-\mathbb P_{n,t}(K<n)
+ = \mathbb P_{n,t}(K=n)\,\mathbb P_{n,t}(M=r_\star\mid K=n).
+\]
+Together with \eqref{eq:condlocal} this gives \eqref{eq:tie}. The strict-probability limit then gives \eqref{eq:cdf}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:hit}]
+In the successive-deposit coupling, occupancy vectors increase coordinatewise, as do block vectors. The monotonicity in Lemma~\ref{lem:criterion} gives $\Pr(D_n>t)=\mathbb P_{n,t}(S)$. Equation~\eqref{eq:cdf} gives the distributional limit.
+\end{proof}
+
+\section*{Reproducibility and disclosure}
+
+The public research note and scripts \cite{Code} give exact enumeration for small cycles and, for $b=2$, a deterministic calculation of the block-count law at larger sizes. The large-size calculation uses $K=(t-O)/2$, where $O$ counts the odd occupancies. A uniform deposit increases $O$ by one with probability $(n-O)/n$ and decreases it by one otherwise. It computes the strict probability and the tie mass. The estimate for the residue within the tie is proved in Section~\ref{sec:residue}.
+
+Generative AI assisted with developing and checking arguments, preparing the verification code, and drafting the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BMT}
+S.~Balaji, H.~Mahmoud and Z.~Tong.
+\newblock Phases in the diffusion of gases via the Ehrenfest urn model.
+\newblock \emph{J. Appl. Probab.} 47 (2010), 841--855.
+\newblock \href{https://doi.org/10.1239/jap/1285335413}{doi:10.1239/jap/1285335413}.
+
+\bibitem{BLS}
+A.~Bj\"orner, L.~Lov\'asz and P.~W. Shor.
+\newblock Chip-firing games on graphs.
+\newblock \emph{European J. Combin.} 12 (1991), 283--291.
+\newblock \href{https://doi.org/10.1016/S0195-6698(13)80111-4}{doi:10.1016/S0195-6698(13)80111-4}.
+
+\bibitem{CDVV}
+M.~Casartelli, L.~Dall'Asta, A.~Vezzani and P.~Vivo.
+\newblock Dynamical invariants in the deterministic fixed-energy sandpile.
+\newblock \emph{Eur. Phys. J. B} 52 (2006), 91--105.
+\newblock \href{https://doi.org/10.1140/epjb/e2006-00262-2}{doi:10.1140/epjb/e2006-00262-2}.
+
+\bibitem{CPT}
+R.~Cori, T.~H.~Duong Phan and T.~T.~Huong Tran.
+\newblock Signed chip firing games and symmetric sandpile models on the cycles.
+\newblock \emph{RAIRO Theor. Inform. Appl.} 47 (2013), 133--146.
+\newblock \href{https://doi.org/10.1051/ita/2012023}{doi:10.1051/ita/2012023}.
+
+\bibitem{FLW}
+A.~Fey, L.~Levine and D.~B. Wilson.
+\newblock Approach to criticality in sandpiles.
+\newblock \emph{Phys. Rev. E} 82 (2010), 031121.
+\newblock \href{https://doi.org/10.1103/PhysRevE.82.031121}{doi:10.1103/PhysRevE.82.031121}.
+
+\bibitem{FM}
+A.~Fey and R.~Meester.
+\newblock Critical densities in sandpile models with quenched or annealed disorder.
+\newblock \emph{Markov Process. Related Fields} 21 (2015), 57--83.
+\newblock \href{https://www.math-mprf.org/journal/articles/id1357/}{Publisher record}.
+
+\bibitem{Holst}
+L.~Holst.
+\newblock A unified approach to limit theorems for urn models.
+\newblock \emph{J. Appl. Probab.} 16 (1979), 154--162.
+\newblock \href{https://doi.org/10.2307/3213383}{doi:10.2307/3213383}.
+
+\bibitem{Janson}
+S.~Janson.
+\newblock Moment convergence in conditional limit theorems.
+\newblock \emph{J. Appl. Probab.} 38 (2001), 421--437.
+\newblock \href{https://doi.org/10.1239/jap/996986753}{doi:10.1239/jap/996986753}.
+
+\bibitem{QR}
+M.~P.~Quine and J.~Robinson.
+\newblock Normal approximations to sums of scores based on occupancy numbers.
+\newblock \emph{Ann. Probab.} 12 (1984), 794--804.
+\newblock \href{https://doi.org/10.1214/aop/1176993228}{doi:10.1214/aop/1176993228}.
+
+\bibitem{Code}
+Y.~Sun.
+\newblock Exact stabilization probabilities on finite bracelet sandpiles.
+\newblock Research note and code, 2026.
+\newblock \href{https://github.com/orcarider7/finite-bracelet-sandpiles/tree/44b5aea}{GitHub snapshot}.
+\end{thebibliography}
+\end{document}

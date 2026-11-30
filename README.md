@@ -4,6 +4,10 @@ Fey, Levine and Wilson studied a cycle with each edge doubled, which they called
 
 The [critical-window extension](critical-window.md) proves a Gaussian stabilization law when the total number of grains lies within order $\sqrt n$ of the threshold on an $n$-vertex cycle. It also gives the leading contribution from configurations with exactly $n$ mobile blocks. It applies to every fixed edge multiplicity of at least two. [Technical review record](REVIEW.md)
 
+The full English preprint proves an exponential bound on the joint law of the residue and block count throughout any compact positive density interval and derives the limiting law of the first failure to stabilize. [Preprint PDF](paper/bracelet-ecp.pdf) · [LaTeX source](paper/bracelet-ecp.tex) · [Independent reproduction](REVIEW.md#independent-reproduction)
+
+To compile the source with pdfLaTeX, put the [pinned journal class](https://raw.githubusercontent.com/vtex-soft/texsupport.ims-ejpecp/4c284f677774e948a5dd704900c02718bd3e1148/ejpecp.cls) in the source directory and run <code>pdflatex bracelet-ecp.tex</code> twice.
+
 ## Finite experiment
 
 Start from an empty cycle of $n\ge3$ vertices numbered $0,\ldots,n-1$. With $b$ parallel edges between each neighboring pair, a vertex with at least $2b$ grains can send $b$ to each neighbor. All grains stay on the cycle. Every one of the $n^t$ sequences of $t$ deposited grains has equal probability. This is also independent, identically distributed Poisson initial occupancy conditioned on its total $t$. The bracelet in the paper has $b=2$.
