@@ -1,0 +1,221 @@
+\documentclass[ECP,preprint]{ejpecp}
+
+\SHORTTITLE{Stabilization on a doubled-edge cycle}
+\TITLE{Stabilization on a doubled-edge cycle: a residue invariant and the \texorpdfstring{$n^{-3/2}$}{n^(-3/2)} correction}
+\AUTHORS{Yingbo~Sun\footnote{Independent researcher, Toronto, Canada.}\orcid{0009-0008-0336-9686}}
+\KEYWORDS{Abelian sandpile ; cycle graph ; residue invariant ; stabilization probability ; Fourier analysis}
+\AMSSUBJ{60F05 ; 60C05 ; 82C20}
+
+\ABSTRACT{We study the Abelian sandpile on a doubled-edge cycle. Pairing grains into blocks of size two reduces the model to a threshold-two block process. We prove that a configuration with as many blocks as vertices stabilizes if and only if its weighted residue matches that of the all-one configuration. We then consider the probability of this event when the initial grains are placed independently and uniformly at a fixed total. In the critical window, the probability of having exactly one block per vertex on average is of order $n^{-1/2}$. The residue at that block count is asymptotically uniform, giving a correction of order $n^{-3/2}$ to the probability of falling strictly below capacity. The four-cycle example illustrates the finite-size residue bias.}
+
+\begin{document}
+\maketitle
+
+\section{Introduction and model}
+
+The Abelian sandpile is a classical model of self-organized criticality and has been studied extensively in statistical physics and probability theory. In this paper we consider the sandpile on a cycle with doubled edges and no sink. The vertices are indexed by $\{0,1,\ldots,n-1\}$, with $n\ge3$ and indices taken modulo $n$. A vertex topples when it contains at least four grains, sending two grains to each neighbor. A configuration is stable if every vertex has at most three grains. The doubled-edge model and its block reduction are due to Fey, Levine and Wilson \cite{FLW}.
+
+It is useful to group grains into pairs. At each vertex, the possible leftover grain remains fixed throughout the dynamics. The movable part of the configuration is described by the number $Y_j$ of two-grain blocks at vertex $j$. In terms of blocks, the toppling rule at a vertex with $Y_j\ge2$ becomes
+\[
+ Y_j\longmapsto Y_j-2,\qquad
+ Y_{j-1}\longmapsto Y_{j-1}+1,\qquad
+ Y_{j+1}\longmapsto Y_{j+1}+1.
+\]
+A block configuration is stable if $Y_j\le1$ for every $j$. Let $K=\sum_{j=0}^{n-1}Y_j$ be the total number of blocks. When $K=n$, the only stable block configuration is $\mathbf 1=(1,\ldots,1)$. Which initial configurations can reach it, and how large is the probability of this event?
+
+For the probabilistic model, we place exactly $t$ grains independently and uniformly on the cycle. Write $\mathbb P_{n,t}$ for the resulting law and $S$ for the event that the initial configuration stabilizes.
+
+\section{The deterministic criterion}
+
+Define the weighted residue
+\[
+ M(Y)\equiv\sum_{j=0}^{n-1}jY_j\pmod n.
+\]
+A toppling at $j$ replaces two blocks at $j$ by one block at $j-1$ and one at $j+1$. The change in the position sum is $(j-1)+(j+1)-2j=0$ modulo $n$, including across the seam of the cycle. Hence $M(Y)$ is invariant under topplings. The all-one configuration has residue
+\[
+ r_n\equiv\frac{n(n-1)}2\pmod n.
+\]
+This equals zero for odd $n$ and $n/2$ for even $n$. The weighted residue on a simple ring and its connection with the integer Laplacian are classical \cite[Section~3]{CDVV}.
+
+\begin{theorem}\label{thm:criterion}
+Let $K=n$. A block configuration $Y$ stabilizes if and only if $M(Y)=r_n$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from invariance. To prove sufficiency, we seek an integer vector $u$ satisfying the toppling equations
+\[
+ Y_i+u_{i-1}+u_{i+1}-2u_i=1,\qquad 0\le i<n.
+\]
+Set $d_i=Y_i-1$. Since $K=n$, we have $\sum_i d_i=0$. Define $v_i=u_i-u_{i-1}$. Then $v_{i+1}-v_i=-d_i$, so
+\[
+ v_i=v_0-\sum_{k=0}^{i-1}d_k.
+\]
+The periodicity condition on $u$ is equivalent to $\sum_{i=0}^{n-1}v_i=0$. Using the formula for $v_i$, this becomes
+\begin{align*}
+ nv_0
+ &=\sum_{j=0}^{n-1}(n-1-j)d_j\\
+ &=-\sum_{j=0}^{n-1}j d_j .
+\end{align*}
+The right-hand side is divisible by $n$ precisely when $M(Y)=r_n$. We can therefore choose an integer $v_0$. The identity $\sum_i d_i=0$ makes $v$ periodic, and the zero sum of its entries makes its integral $u$ periodic. Adding the same constant to all $u_i$, we may assume $u_i\ge0$.
+
+It remains to show that a legal toppling sequence cannot exceed the vector $u$. Suppose that site $i$ is the first vertex whose number of topplings would exceed $u_i$. Immediately before that toppling, its neighbors have toppled at most $u_{i-1}$ and $u_{i+1}$ times, respectively. Hence its block count is at most
+\[
+ Y_i+u_{i-1}+u_{i+1}-2u_i=1.
+\]
+Thus it cannot topple, a contradiction. Every legal sequence continued as long as a legal toppling is available therefore terminates in a stable configuration. Since there are $n$ blocks, this configuration must be $\mathbf 1$.
+\end{proof}
+
+For $K<n$, stabilization is automatic by the finite chip-firing bound of Bj\"orner, Lov\'asz and Shor \cite{BLS}. If $K>n$, stabilization is impossible because a stable configuration contains at most $n$ blocks. Consequently,
+\begin{equation}\label{eq:decomposition}
+ \mathbb P_{n,t}(S)
+ =\mathbb P_{n,t}(K<n)
+  +\mathbb P_{n,t}(K=n)\mathbb P_{n,t}(M=r_n\mid K=n),
+\end{equation}
+where the product is interpreted as the joint probability if $\mathbb P_{n,t}(K=n)=0$.
+
+\section{The probability of being exactly full}
+
+We now estimate the probability that the total number of blocks equals the number of vertices. Let $t$ be the fixed total number of grains and write $\lambda_n=t/n$. We first Poissonize the model. Let $H_j\sim\operatorname{Pois}(\lambda_n)$, $0\le j<n$, be independent and define
+\[
+ T=\sum_{j=0}^{n-1} H_j,\qquad
+ Y_j=\lfloor H_j/2\rfloor,\qquad
+ K=\sum_{j=0}^{n-1}Y_j.
+\]
+Conditional on $T=t$, the vector $(H_0,\ldots,H_{n-1})$ has the law of the fixed-total experiment. Hence it suffices to estimate $\mathbb P(K=n\mid T=t)$, where $\mathbb P$ denotes the independent Poisson law before conditioning.
+
+For a single vertex with $H\sim\operatorname{Pois}(\lambda)$ and $Y=\lfloor H/2\rfloor$, the expected number of blocks is
+\[
+ \mu(\lambda)=\mathbb E_\lambda Y
+ =\frac{\lambda}{2}-\frac{1-e^{-2\lambda}}{4}.
+\]
+Let $\lambda_2$ be the unique solution of $\mu(\lambda_2)=1$. Numerically, $\lambda_2\approx2.496608$. We work in the critical window $t=\lfloor n\lambda_2+x\sqrt n\rfloor$, where $x$ ranges over a fixed compact subset of $\mathbb R$. Put
+\[
+ q=\mu'(\lambda_2)=\frac{1-e^{-2\lambda_2}}2>0.
+\]
+A Taylor expansion gives $n\mu(\lambda_n)=n+xq\sqrt n+O(1)$. Thus the centered and scaled position of $K=n$ is
+$z_n=(n-n\mu(\lambda_n))/\sqrt n=-xq+O(n^{-1/2})$.
+
+The support of $(H,Y)$ contains $(0,0),(1,0),(2,1)$. The differences of these vectors generate the integer lattice $\mathbb Z^2$. Their noncollinearity makes the covariance matrix nondegenerate. Poisson differentiation gives $\operatorname{Cov}_\lambda(H,Y)=\lambda\mu'(\lambda)$. If $\Sigma$ is the covariance at $\lambda_2$, its conditional Gaussian variance in the second coordinate is therefore
+\[
+ \sigma^2=\operatorname{Var}_{\lambda_2}(Y)-\lambda_2q^2>0.
+\]
+
+Let $g_\Sigma$ be the centered Gaussian density with covariance $\Sigma$. The two-dimensional lattice local limit at the point $(t,n)$ gives
+\[
+ n\,\mathbb P(T=t,K=n)=g_\Sigma(0,z_n)+o(1).
+\]
+Here $\lambda_n$ varies with $n$. Full lattice span and compactness bound the characteristic function's modulus away from one off a neighborhood of the origin, uniformly for Poisson means near $\lambda_2$. At the origin, the centered characteristic function has a quadratic expansion with uniformly bounded third-order remainder and positive definite covariance. This gives a Gaussian envelope after rescaling by $\sqrt n$. Dominated convergence in Fourier inversion then gives the displayed local limit, with uniform error for bounded $x$. See also \cite{Janson} for conditional limit theory.
+
+Since $T\sim\operatorname{Pois}(t)$, Stirling's formula gives $\mathbb P(T=t)\sim(2\pi n\lambda_2)^{-1/2}$. We have $g_\Sigma(0,z)=(2\pi\lambda_2)^{-1/2}\phi(z/\sigma)/\sigma$, where $\phi$ is the standard normal density. Dividing by the Poisson probability, we obtain
+\begin{equation}\label{eq:tielocal}
+ \mathbb P(K=n\mid T=t)
+ \sim\frac{\phi(xq/\sigma)}{\sigma\sqrt n}
+\end{equation}
+uniformly for $x$ in compact sets.
+
+\section{Exponential equidistribution of the residue}
+
+We now show that, conditional on $T=t$ and $K=n$, the residue $M$ is exponentially close to uniform on $\mathbb Z/n\mathbb Z$. Let $\omega=e^{2\pi i/n}$ and define
+\[
+ C_\ell=\mathbb E\!\left[\mathbf 1_{\{T=t,\,K=n\}}\omega^{\ell M}\right],
+ \qquad \ell=0,\ldots,n-1.
+\]
+Thus $C_0=\mathbb P(T=t,K=n)$. The nonzero conditional Fourier modes are $C_\ell/C_0$.
+
+Let $f(u,v)=\mathbb E[e^{i(uH+vY)}]$, where $H\sim\operatorname{Pois}(\lambda_n)$ and $Y=\lfloor H/2\rfloor$. Inserting the phase $\omega^{\ell M}$ shifts the $v$ variable at vertex $j$ by $2\pi\ell j/n$. By independence and Fourier inversion on the torus,
+\[
+ C_\ell=\frac1{(2\pi)^2}\int_{-\pi}^{\pi}\int_{-\pi}^{\pi}
+ e^{-i(ut+vn)}
+ \prod_{j=0}^{n-1} f\!\left(u,v+\frac{2\pi\ell j}{n}\right)\,du\,dv.
+\]
+
+We now bound the product. Write $p_h=\mathbb P(H=h)$. The two values $(H,Y)=(0,0)$ and $(2,1)$ have phase difference $2u+v$. With $\theta_h=uh+v\lfloor h/2\rfloor$, expanding $1-|f(u,v)|^2$ gives nonnegative terms $p_hp_k[1-\cos(\theta_h-\theta_k)]$. Retaining just the two ordered pairs $(0,2)$ and $(2,0)$ gives
+\[
+ 1-|f(u,v)|^2\ge 2p_0p_2[1-\cos(2u+v)].
+\]
+Consequently $|f(u,v)|\le\exp\{-p_0p_2[1-\cos(2u+v)]\}$.
+
+For $\ell\ne0$, the roots of unity cancel. In particular,
+\[
+ \sum_{j=0}^{n-1}\cos\!\left(2u+v+\frac{2\pi\ell j}{n}\right)=0.
+\]
+The sum of the $n$ corresponding terms $1-\cos(\cdot)$ is therefore $n$. Multiplying the single-site bounds gives
+\[
+ \left|\prod_{j=0}^{n-1} f\!\left(u,v+\frac{2\pi\ell j}{n}\right)\right|
+ \le e^{-np_0p_2}.
+\]
+This bound is uniform in $u,v$, and hence $|C_\ell|\le e^{-np_0p_2}$ for every $\ell\ne0$. In the critical window,
+$p_0p_2=e^{-2\lambda_n}\lambda_n^2/2$ stays bounded away from zero, while $C_0$ is of order $n^{-1}$. Thus $|C_\ell/C_0|\le Cne^{-cn}$ for some positive $C,c$.
+
+Finally, Fourier inversion modulo $n$ gives
+\[
+ \mathbb P(M=r\mid T=t,K=n)-\frac1n
+ =\frac1n\sum_{\ell=1}^{n-1}\omega^{-\ell r}\frac{C_\ell}{C_0}.
+\]
+The right-hand side is $O(ne^{-cn})$ uniformly in $r$ and in bounded $x$ intervals.
+
+\section{The stabilization correction}
+
+\begin{theorem}\label{thm:correction}
+For $t=\lfloor n\lambda_2+x\sqrt n\rfloor$, uniformly for $x$ in compact subsets of $\mathbb R$,
+\[
+ \mathbb P_{n,t}(S)-\mathbb P_{n,t}(K<n)
+ \sim\frac{\phi(xq/\sigma)}{\sigma}\,n^{-3/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:decomposition}, the difference is the probability of the event $\{K=n,M=r_n\}$ under the fixed-total law. The two estimates above give
+\[
+ \mathbb P_{n,t}(K=n,M=r_n)
+ = \mathbb P(K=n\mid T=t)
+   \left[\frac1n+O(ne^{-cn})\right].
+\]
+Using the local limit \eqref{eq:tielocal} yields the stated asymptotic.
+\end{proof}
+
+\section{The four-cycle example}
+
+On the four-cycle, the target residue is $r_4\equiv6\equiv2\pmod4$. The configuration $(3,0,1,0)$ has residue $2$. Toppling vertex $0$ once gives $(1,1,1,1)$, which is stable. The configuration $(4,0,0,0)$ has residue $0$. By the invariant, it can never reach the all-one configuration.
+
+For four vertices and eight independently placed grains, the exact probability is
+\[
+ \mathbb P_{4,8}(M=2\mid K=4)=\frac7{20}.
+\]
+Of the $4^8$ ordered placements, $8320$ have $K=4$, and $2912$ of those have $M=2$. The value $7/20$ illustrates the finite-size residue bias. The enumeration and an independent reproduction are available in \cite{Code}.
+
+\section*{Statement on AI use}
+
+OpenAI Codex assisted with formulating the mathematical results, developing and checking proofs, writing verification code, and performing numerical experiments. Astra, Sol, Terra and Gemini were used to check mathematical arguments. A separate Sol session independently reproduced the numerical checks. OpenAI Codex also assisted with copyediting, limited wording changes and LaTeX conversion of the author's English draft. An earlier public preprint was drafted with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{BLS}
+A.~Bj\"orner, L.~Lov\'asz and P.~W. Shor.
+\newblock Chip-firing games on graphs.
+\newblock \emph{European J. Combin.} 12 (1991), 283--291.
+\newblock \href{https://doi.org/10.1016/S0195-6698(13)80111-4}{doi:10.1016/S0195-6698(13)80111-4}.
+
+\bibitem{CDVV}
+M.~Casartelli, L.~Dall'Asta, A.~Vezzani and P.~Vivo.
+\newblock Dynamical invariants in the deterministic fixed-energy sandpile.
+\newblock \emph{Eur. Phys. J. B} 52 (2006), 91--105.
+\newblock \href{https://doi.org/10.1140/epjb/e2006-00262-2}{doi:10.1140/epjb/e2006-00262-2}.
+
+\bibitem{FLW}
+A.~Fey, L.~Levine and D.~B. Wilson.
+\newblock Approach to criticality in sandpiles.
+\newblock \emph{Phys. Rev. E} 82 (2010), 031121.
+\newblock \href{https://doi.org/10.1103/PhysRevE.82.031121}{doi:10.1103/PhysRevE.82.031121}.
+\bibitem{Janson}
+S.~Janson.
+\newblock Moment convergence in conditional limit theorems.
+\newblock \emph{J. Appl. Probab.} 38 (2001), 421--437.
+\newblock \href{https://doi.org/10.1239/jap/996986753}{doi:10.1239/jap/996986753}.
+
+\bibitem{Code}
+Y.~Sun.
+\newblock Exact stabilization probabilities on finite bracelet sandpiles.
+\newblock Research note and code, 2026.
+\newblock \href{https://github.com/orcarider7/finite-bracelet-sandpiles/tree/7861abf409b1eabf38def65311202fd0a1d68cf4}{GitHub snapshot}.
+\end{thebibliography}
+\end{document}

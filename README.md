@@ -4,9 +4,13 @@ Fey, Levine and Wilson studied a cycle with each edge doubled, which they called
 
 The [critical-window extension](critical-window.md) proves a Gaussian stabilization law when the total number of grains lies within order $\sqrt n$ of the threshold on an $n$-vertex cycle. It also gives the leading contribution from configurations with exactly $n$ mobile blocks. It applies to every fixed edge multiplicity of at least two. [Technical review record](REVIEW.md)
 
+## Papers and follow-up results
+
+The English short paper by **Yingbo Sun (orcarider7)** treats the doubled-edge case. It proves the $n^{-3/2}$ stabilization correction with its explicit coefficient and includes a four-cycle exact count. [Short paper PDF](paper/bracelet-short-paper.pdf) · [LaTeX source](paper/bracelet-short-paper.tex)
+
 The full English preprint proves an exponential bound on the joint law of the residue and block count throughout any compact positive density interval and derives the limiting law of the first failure to stabilize. [Preprint PDF](paper/bracelet-ecp.pdf) · [LaTeX source](paper/bracelet-ecp.tex) · [Independent reproduction](REVIEW.md#independent-reproduction)
 
-To compile the source with pdfLaTeX, put the [pinned journal class](https://raw.githubusercontent.com/vtex-soft/texsupport.ims-ejpecp/4c284f677774e948a5dd704900c02718bd3e1148/ejpecp.cls) in the source directory and run <code>pdflatex bracelet-ecp.tex</code> twice.
+To compile either paper, put the [pinned LaTeX class](https://raw.githubusercontent.com/vtex-soft/texsupport.ims-ejpecp/4c284f677774e948a5dd704900c02718bd3e1148/ejpecp.cls) beside the corresponding `.tex` file and run `pdflatex` twice.
 
 ## Finite experiment
 
