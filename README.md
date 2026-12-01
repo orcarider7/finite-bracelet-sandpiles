@@ -10,6 +10,8 @@ The English short paper by **Yingbo Sun (orcarider7)** treats the doubled-edge c
 
 The full English preprint proves an exponential bound on the joint law of the residue and block count throughout any compact positive density interval and derives the limiting law of the first failure to stabilize. [Preprint PDF](paper/bracelet-ecp.pdf) · [LaTeX source](paper/bracelet-ecp.tex) · [Independent reproduction](REVIEW.md#independent-reproduction)
 
+At exactly $2n$ or $3n$ grains, the stabilizing residue is the unique most likely residue conditional on exactly $n$ mobile pairs. This holds for every doubled-edge cycle with $n\ge3$. [Parity endpoint theorem and proof](paper/parity-endpoints.md) · [Exact verification script](check_parity_endpoints.py) · [Technical review](REVIEW.md#parity-endpoints)
+
 To compile either paper, put the [pinned LaTeX class](https://raw.githubusercontent.com/vtex-soft/texsupport.ims-ejpecp/4c284f677774e948a5dd704900c02718bd3e1148/ejpecp.cls) beside the corresponding `.tex` file and run `pdflatex` twice.
 
 ## Finite experiment

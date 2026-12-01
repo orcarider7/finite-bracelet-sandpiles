@@ -25,3 +25,14 @@ The exact simulation fired one eligible site at a time and classified a repeated
 The independent recurrence for the number of odd sites uses floating-point arithmetic. At $n=1600,\ t=3995$, it gave $\Pr(K<n)=0.471916331748293$ and $\Pr(K=n)=0.039889598430423$. Substituting these into $\Pr(K<n)+\Pr(K=n)/n$ gives approximately $0.471941262747312$. The analytic residue error in this approximation is bounded by $\exp(-np_0p_2)/\Pr(\operatorname{Pois}(t)=t)$, below $3.3\times10^{-13}$ at these parameters, separately from floating-point rounding. The seeded simulation recorded 12 successful ties among 9,983 sampled ties, so the Monte Carlo estimate of the small correction is noisy. The small-cycle residue counts use exact enumeration.
 
 Run <code>node reproduce_blind.js</code> to reproduce the independent check, including 250,000 seeded draws at each of three totals. [JavaScript implementation](reproduce_blind.js) · [Original paper, Section III](https://arxiv.org/abs/1001.3401)
+
+## Parity endpoints
+
+The [follow-up note](paper/parity-endpoints.md) concerns the conditional residue distribution at total grain counts $2n$ and $3n$. Its exact Python check compared labelled-placement dynamic programming with direct enumeration in 12 cases and verified the strict maximum and the $1/n$ comparison in all 56 tested cases. A separate Codex session matched all 414 residue counts for $n=3,\ldots,20$ against a Fourier reconstruction using rational series coefficients and Ramanujan sums.
+
+- **Astra** checked the endpoint conditioning, uniform convergence of the Euler products, the phase identity and strict uniqueness.
+- **Terra** checked the Fourier normalization and signs for composite sizes and directly enumerated small cases for both parities.
+- **Sol** independently computed all labelled residue counts for $n=3,4,5$ at both endpoints. It also checked the legal stabilization criterion used by the note.
+- **Gemini** reviewed the proof as supplied in text. Its initial response questioned the sign calculation and asked for a justification of coefficient extraction from the infinite product. The note now gives the common sign explicitly and derives a positive lower bound in every finite partial product. Gemini confirmed the revised paragraph using Cauchy's coefficient formula.
+
+These are AI technical reviews. The note has not undergone journal peer review.
