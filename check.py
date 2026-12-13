@@ -84,7 +84,25 @@ def survival_curve(n, multiplicity):
     return [Fraction(ways, n**t) for t, ways in enumerate(successful)]
 
 
+def check_rare_event():
+    """Count all residues for zero mobile pairs among n deposits."""
+    for n in range(3, 9):
+        counts = [0] * n
+        for heights in occupancies(n, n):
+            blocks = [h // 2 for h in heights]
+            if sum(blocks) == 0:
+                moment = sum(i * count for i, count in enumerate(blocks)) % n
+                counts[moment] += factorial(n) // prod(factorial(h) for h in heights)
+        mass = Fraction(sum(counts), n**n)
+        joint = Fraction(counts[0], n**n)
+        assert mass == Fraction(factorial(n), n**n)
+        assert joint / mass == 1
+        assert joint - mass / n == Fraction((n - 1) * factorial(n), n**(n + 1))
+    print("b=2, t=n, K=0: exact joint and conditional probabilities checked for n=3..8.")
+
+
 def main():
+    check_rare_event()
     expected = {3: Fraction(71, 81), 4: Fraction(1879, 2048),
                 5: Fraction(371773, 390625)}
     for n, probability in expected.items():

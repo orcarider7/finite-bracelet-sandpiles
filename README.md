@@ -4,6 +4,8 @@ Which random placements stabilize when a finite sandpile reaches its mobile-bloc
 
 For grain densities in a compact subinterval of $(0,\infty)$, the [main theorem](paper/bracelet-ecp.pdf) gives an exponentially small absolute error for approximating every joint block-count and residue probability by the block-count probability divided by $n$. In the [critical window](critical-window.md), the block count equals capacity with probability of order $n^{-1/2}$ and the stabilizing residue accounts for about $1/n$ of that event. Their product gives the explicit $n^{-3/2}$ correction to the exact probability of being strictly below capacity. The theorem applies to any fixed edge multiplicity of at least two and also yields a Gaussian limit for the first nonstabilizing deposit count from an empty cycle.
 
+**Why the joint estimate matters.** With doubled edges ($b=2$) and $t=n$ grains, having zero mobile pairs ($K=0$) forces one grain at every vertex. Exactly $n!$ of the $n^n$ placements do this. The residue $M$ is then zero with certainty. The joint error at $(K,M)=(0,0)$ is only $(1-1/n)n!/n^n$, exponentially small, even though the conditional probability differs from $1/n$ by $1-1/n$. [Exact check for $3\le n\le8$](check.py)
+
 ## Relation to earlier results
 
 - Fey, Levine and Wilson introduced the mobile-pair decomposition of the doubled-edge bracelet. Their Theorem 3.1 establishes the infinite-bracelet critical density (about 2.496608) and the limiting stationary density of the driven dissipative bracelet (2.5). The experiment here fixes the initial total on a finite cycle and keeps every grain in the system. [Fey, Levine and Wilson, Section III](https://doi.org/10.1103/PhysRevE.82.031121)
