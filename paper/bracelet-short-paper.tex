@@ -6,14 +6,14 @@
 \KEYWORDS{Abelian sandpile ; cycle graph ; residue invariant ; stabilization probability ; Fourier analysis}
 \AMSSUBJ{60F05 ; 60C05 ; 82C20}
 
-\ABSTRACT{We study the Abelian sandpile on a doubled-edge cycle. Pairing grains into blocks of size two reduces the model to a threshold-two block process. We prove that a configuration with as many blocks as vertices stabilizes if and only if its weighted residue matches that of the all-one configuration. We then consider the probability of this event when the initial grains are placed independently and uniformly at a fixed total. In the critical window, the probability of having exactly one block per vertex on average is of order $n^{-1/2}$. The residue at that block count is asymptotically uniform, giving a correction of order $n^{-3/2}$ to the probability of falling strictly below capacity. The four-cycle example illustrates the finite-size residue bias.}
+\ABSTRACT{We study a sinkless doubled-edge cycle with a fixed total of independently and uniformly deposited grains. At capacity, the classical cycle invariant allows stabilization in exactly one residue class of the mobile-pair counts. We estimate the probability of that class in the critical window by combining a conditional local limit theorem for the pair count with exponential control of the conditional residue probabilities. This gives an explicit $n^{-3/2}$ contribution to the stabilization probability above the exact probability of falling strictly below capacity. An exact four-cycle calculation illustrates the residue bias at small sizes.}
 
 \begin{document}
 \maketitle
 
 \section{Introduction and model}
 
-The Abelian sandpile is a classical model of self-organized criticality and has been studied extensively in statistical physics and probability theory. In this paper we consider the sandpile on a cycle with doubled edges and no sink. The vertices are indexed by $\{0,1,\ldots,n-1\}$, with $n\ge3$ and indices taken modulo $n$. A vertex topples when it contains at least four grains, sending two grains to each neighbor. A configuration is stable if every vertex has at most three grains. The doubled-edge model and its block reduction are due to Fey, Levine and Wilson \cite{FLW}.
+Fey, Levine and Wilson used mobile pairs to derive the critical density of the infinite doubled-edge bracelet \cite[Section~III, Theorem~3.1]{FLW}. We ask how often a finite bracelet with a fixed grain total stabilizes through the configuration with one mobile pair per vertex. The cycle has no sink. Its vertices are indexed by $\{0,1,\ldots,n-1\}$, with $n\ge3$ and indices taken modulo $n$. A vertex topples when it contains at least four grains, sending two grains to each neighbor. A configuration is stable if every vertex has at most three grains.
 
 It is useful to group grains into pairs. At each vertex, the possible leftover grain remains fixed throughout the dynamics. The movable part of the configuration is described by the number $Y_j$ of two-grain blocks at vertex $j$. In terms of blocks, the toppling rule at a vertex with $Y_j\ge2$ becomes
 \[
@@ -23,7 +23,7 @@ It is useful to group grains into pairs. At each vertex, the possible leftover g
 \]
 A block configuration is stable if $Y_j\le1$ for every $j$. Let $K=\sum_{j=0}^{n-1}Y_j$ be the total number of blocks. When $K=n$, the only stable block configuration is $\mathbf 1=(1,\ldots,1)$. Which initial configurations can reach it, and how large is the probability of this event?
 
-For the probabilistic model, we place exactly $t$ grains independently and uniformly on the cycle. Write $\mathbb P_{n,t}$ for the resulting law and $S$ for the event that the initial configuration stabilizes.
+We place exactly $t$ grains independently and uniformly on the cycle. Write $\mathbb P_{n,t}$ for the resulting law and $S$ for the event that the initial configuration stabilizes. The pair count is determined by the number of odd occupancies, which follows the Ehrenfest urn dynamics. Balaji, Mahmoud and Tong prove a related linear-time Gaussian limit for an interior initial fraction \cite{BMT}. We derive the empty-start marginal limit by conditioning Poisson occupancies, then estimate the residue at mobile-block capacity, where rotation leaves it unchanged.
 
 \section{The deterministic criterion}
 
@@ -189,6 +189,12 @@ Of the $4^8$ ordered placements, $8320$ have $K=4$, and $2912$ of those have $M=
 OpenAI Codex assisted with formulating the mathematical results, developing and checking proofs, writing verification code, and performing numerical experiments. Astra, Sol, Terra and Gemini were used to check mathematical arguments. A separate Sol session independently reproduced the numerical checks. OpenAI Codex also assisted with copyediting, limited wording changes and LaTeX conversion of the author's English draft. An earlier public preprint was drafted with AI assistance.
 
 \begin{thebibliography}{9}
+\bibitem{BMT}
+S.~Balaji, H.~Mahmoud and Z.~Tong.
+\newblock Phases in the diffusion of gases via the Ehrenfest urn model.
+\newblock \emph{J. Appl. Probab.} 47 (2010), 841--855.
+\newblock \href{https://doi.org/10.1239/jap/1285335413}{doi:10.1239/jap/1285335413}.
+
 \bibitem{BLS}
 A.~Bj\"orner, L.~Lov\'asz and P.~W. Shor.
 \newblock Chip-firing games on graphs.

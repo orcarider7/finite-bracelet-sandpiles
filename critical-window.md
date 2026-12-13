@@ -1,6 +1,6 @@
 # The fixed-total critical window on a bracelet sandpile
 
-Fey, Levine and Wilson determined the infinite-bracelet threshold for doubled edges. Here the graph is a finite cycle with no sink, each edge has a fixed multiplicity $b$, and the total number of independently and uniformly placed grains is fixed. We determine the limiting stabilization probability near the threshold and the contribution from configurations with exactly one mobile block per vertex on average. [Fey, Levine and Wilson, Section 3](https://arxiv.org/pdf/1001.3401#page=9)
+On a finite sinkless cycle at capacity, the classical cyclic residue distinguishes stabilizing from nonstabilizing initial states. This note computes its contribution to the stabilization probability when the total number of independent uniform deposits is fixed and each cycle edge has fixed multiplicity $b\ge2$. Fey, Levine and Wilson give the center of the window for $b=2$ through their infinite-volume threshold calculation. The finite result combines the local probability of reaching capacity with a bound on the probability of one particular residue at that block count. [Fey, Levine and Wilson, Section 3](https://arxiv.org/pdf/1001.3401#page=9) · [Casartelli et al., Section 3](https://arxiv.org/pdf/cond-mat/0502208#page=4)
 
 ## Result
 

@@ -6,15 +6,19 @@
 \KEYWORDS{fixed-energy sandpile ; chip-firing ; occupancy ; local limit theorem}
 \AMSSUBJ{60F05 ; 60C05 ; 82C20}
 
-\ABSTRACT{We consider a sinkless cycle with $b\ge2$ parallel edges between each pair of neighbors. Exactly $t$ grains are placed independently and uniformly on the $n$ vertices. Stabilization at the capacity of $n$ mobile blocks is decided by a cyclic residue. For positive grain densities bounded away from zero and infinity, the joint law of the residue and block count is exponentially close, in each cell, to the product of the uniform law and the block-count law. In the critical window a conditional local limit theorem gives an explicit leading term of order $n^{-3/2}$ for the contribution of the tie to the stabilization probability. It also gives the Gaussian limiting law for the number of grains at the first failure to stabilize.}
+\ABSTRACT{Consider a sinkless cycle with $b\ge2$ parallel edges between neighboring vertices and exactly $t$ grains placed independently and uniformly on its $n$ vertices. At the capacity of $n$ mobile blocks, stabilization requires a particular value of the conserved cyclic residue. We prove that the joint probability of each residue and block count differs from the product of the uniform residue probability and the block-count probability by $O(\sqrt n\,e^{-cn})$, uniformly for grain densities in a compact positive interval. A conditional local limit theorem then gives an explicit $n^{-3/2}$ contribution from the capacity event to the stabilization probability in the critical window. We also obtain a Gaussian limit for the first nonstabilizing deposit count from an empty cycle.}
 
 \begin{document}
 \maketitle
 \section{Introduction}
 
-In the fixed-energy sandpile, topplings redistribute grains without removing them. Fey, Levine and Wilson studied the bracelet graph, a cycle with doubled edges. They reduced its dynamics to mobile pairs and determined the critical density of the infinite bracelet \cite[Section~III]{FLW}. Fey and Meester discuss the same density as a limit of stabilizability thresholds for product-Poisson heights \cite{FM}. We study a finite bracelet with no sink at a fixed total number of randomly placed grains. The case of $b$ parallel edges uses the same block reduction, with $b$ grains per mobile block.
+On a finite conservative cycle at mobile-block capacity, whether toppling can reach a stable configuration depends on a conserved position sum modulo the cycle length. We ask what probability the random deposition law assigns to the stabilizing residue at that capacity.
 
-For the ordinary cycle, the total block count decides stabilization away from capacity. The two strict inequalities are cases of the finite chip-firing threshold bounds of Bj\"orner, Lov\'asz and Shor \cite{BLS}. At capacity the cyclic weighted sum of the block counts enters. This invariant and the corresponding integral Laplacian criterion are classical \cite{CDVV,CPT}. Classical conditional limit theory applies to the total block count \cite{Holst,Janson,QR}. In particular, for doubled edges its Gaussian limit follows from the Ehrenfest-chain limit of Balaji, Mahmoud and Tong \cite{BMT}. Here we estimate the joint probabilities of the cyclic residue and the block count. This gives the contribution of the specific residue required to stabilize at capacity.
+Fey, Levine and Wilson reduced the doubled-edge bracelet to mobile pairs and determined the critical density of its infinite-volume conservative model \cite[Section~III, Theorem~3.1]{FLW}. That theorem also treats the final density of the driven bracelet with a sink. Fey and Meester discuss how conservative thresholds from product-Poisson heights relate to the infinite-volume transition \cite[Section~3.1]{FM}. Here the graph is a finite cycle with no sink and the initial grain total is fixed. The pair reduction extends to $b$ parallel edges by taking $b$ grains per mobile block.
+
+The deterministic ingredients are established results of chip-firing. The stabilization bounds of Bj\"orner, Lov\'asz and Shor settle the simple cycle on either side of its stable capacity \cite{BLS}. Dall'Asta analyzed the activity and periodic orbits of this same simple-cycle block dynamics, including at capacity \cite{DallAsta}. Casartelli et al. identify the cyclic position sum as a toppling invariant and relate the invariants to the integral Laplacian \cite[Sections~3--4]{CDVV}. Cori, Duong Phan and Huong Tran use the same position sum in their study of signed chip-firing on the cycle \cite[Proposition~3.1]{CPT}. We include the short reduction from these ingredients to the stabilization criterion for the deposited grains.
+
+The total block count is an occupancy statistic covered by conditional limit methods \cite{Holst,Janson,QR}. With doubled edges it is an affine function of the number of odd sites, which evolves as an Ehrenfest chain. Balaji, Mahmoud and Tong prove a related linear-time Gaussian limit for an interior initial fraction \cite{BMT}. We derive the marginal limit for the empty start directly by conditioning Poisson occupancies. The additional probabilistic step is to control the joint block-count and residue law. Cyclic rotation alone gives exact uniformity for block counts coprime to $n$, and it fixes the residue at capacity. The Fourier estimate below covers capacity and every other block count. In the critical window it combines with the local block-count probability to isolate the contribution of a single residue.
 
 \section{Model and results}
 
@@ -68,7 +72,7 @@ Let $t=t_n(x)=\lfloor n\lambda_b+x\sqrt n\rfloor$. For every bounded interval of
 \end{enumerate}
 \end{theorem}
 
-The reference probability in \eqref{eq:tie} is the exact finite-$n$ probability $\mathbb P_{n,t}(K<n)$. In the doubled-edge case, $\lambda_2\simeq2.49660809$ agrees with the infinite-bracelet value in \cite{FLW}, while $\sigma_2/q_2\simeq0.50328779$. At $(n,b,t)=(4,2,8)$, $8320$ ordered placements have $K=4$ and $2912$ of those have $M=r_\star$. The conditional probability is $7/20$. The total stabilization probability there is $1879/2048$ \cite{Code}.
+The reference probability in \eqref{eq:tie} is the exact finite-$n$ probability $\mathbb P_{n,t}(K<n)$. Equation~\eqref{eq:cdf} specifies the leading Gaussian limit for that probability as well. In the doubled-edge case, $\lambda_2\simeq2.49660809$ agrees with the infinite-bracelet value in \cite{FLW}, while $\sigma_2/q_2\simeq0.50328779$. At $(n,b,t)=(4,2,8)$, $8320$ ordered placements have $K=4$ and $2912$ of those have $M=r_\star$. The conditional probability $7/20$ shows the finite discrepancy from uniformity. The total stabilization probability there is $1879/2048$ \cite{Code}.
 
 \begin{corollary}\label{cor:hit}
 Under successive independent uniform deposits, let $D_n$ be the first deposit count at which the configuration fails to stabilize. Then
@@ -77,6 +81,8 @@ Under successive independent uniform deposits, let $D_n$ be the first deposit co
  \ \Longrightarrow\ N(0,\sigma_b^2/q_b^2).
 \]
 \end{corollary}
+
+The first failure is the threshold event of the closed addition chain studied by Levine \cite[Section~2]{Levine}. The corollary fixes the empty initial state and increases the cycle size. Levine studies the threshold-state distribution on a fixed graph as the initial condition tends to negative infinity.
 
 \section{Deterministic stabilization criterion}
 
@@ -152,7 +158,7 @@ In the successive-deposit coupling, occupancy vectors increase coordinatewise, a
 
 \section*{Reproducibility and disclosure}
 
-The public research note and scripts \cite{Code} give exact enumeration for small cycles and, for $b=2$, a deterministic calculation of the block-count law at larger sizes. The large-size calculation uses $K=(t-O)/2$, where $O$ counts the odd occupancies. A uniform deposit increases $O$ by one with probability $(n-O)/n$ and decreases it by one otherwise. It computes the strict probability and the tie mass. The estimate for the residue within the tie is proved in Section~\ref{sec:residue}.
+The public research note and scripts \cite{Code} give exact enumeration for small cycles and, for $b=2$, a deterministic calculation of the block-count law at larger sizes. The large-size calculation uses $K=(t-O)/2$, where $O$ counts the odd occupancies. A uniform deposit increases $O$ by one with probability $(n-O)/n$ and decreases it by one otherwise. It computes the strict probability and the tie mass. The estimate for the residue within the tie is proved in Section~\ref{sec:residue}. The joint bound is an absolute error estimate, including for rare block counts. The conditional estimate uses the positive leading tie mass in the critical window. These results concern stabilization under independent uniform deposits at fixed edge multiplicity.
 
 Generative AI assisted with developing and checking arguments, preparing the verification code, and drafting the manuscript.
 
@@ -181,6 +187,12 @@ R.~Cori, T.~H.~Duong Phan and T.~T.~Huong Tran.
 \newblock \emph{RAIRO Theor. Inform. Appl.} 47 (2013), 133--146.
 \newblock \href{https://doi.org/10.1051/ita/2012023}{doi:10.1051/ita/2012023}.
 
+\bibitem{DallAsta}
+L.~Dall'Asta.
+\newblock Exact solution of the one-dimensional deterministic fixed-energy sandpile.
+\newblock \emph{Phys. Rev. Lett.} 96 (2006), 058003.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.96.058003}{doi:10.1103/PhysRevLett.96.058003}.
+
 \bibitem{FLW}
 A.~Fey, L.~Levine and D.~B. Wilson.
 \newblock Approach to criticality in sandpiles.
@@ -190,7 +202,7 @@ A.~Fey, L.~Levine and D.~B. Wilson.
 \bibitem{FM}
 A.~Fey and R.~Meester.
 \newblock Critical densities in sandpile models with quenched or annealed disorder.
-\newblock \emph{Markov Process. Related Fields} 21 (2015), 57--83.
+\newblock \emph{Markov Process. Related Fields} 21 (2015), 57--84.
 \newblock \href{https://www.math-mprf.org/journal/articles/id1357/}{Publisher record}.
 
 \bibitem{Holst}
@@ -204,6 +216,12 @@ S.~Janson.
 \newblock Moment convergence in conditional limit theorems.
 \newblock \emph{J. Appl. Probab.} 38 (2001), 421--437.
 \newblock \href{https://doi.org/10.1239/jap/996986753}{doi:10.1239/jap/996986753}.
+
+\bibitem{Levine}
+L.~Levine.
+\newblock Threshold state and a conjecture of Poghosyan, Poghosyan, Priezzhev and Ruelle.
+\newblock \emph{Commun. Math. Phys.} 335 (2015), 1003--1017.
+\newblock \href{https://doi.org/10.1007/s00220-014-2216-5}{doi:10.1007/s00220-014-2216-5}.
 
 \bibitem{QR}
 M.~P.~Quine and J.~Robinson.

@@ -1,14 +1,20 @@
 # Exact stabilization probabilities on finite bracelet sandpiles
 
-Fey, Levine and Wilson studied a cycle with each edge doubled, which they called the *bracelet*. Their bracelet calculation gives the infinite-bracelet threshold density (about 2.496608) and stationary density (2.5). Their proof groups grains into mobile pairs and a fixed remainder at each vertex. Here we use that reduction to answer a finite-size question. If exactly eight grains are independently dropped at uniformly chosen vertices of a four-site bracelet with no sink, what is the probability of stabilization? The exact answer is **1879/2048**. [Original paper, Section III](https://doi.org/10.1103/PhysRevE.82.031121) · [Author's open manuscript](https://arxiv.org/abs/1001.3401)
+Which random placements stabilize when a finite sandpile reaches its mobile-block capacity? On a sinkless cycle, exactly one value of a conserved residue allows stabilization when there are as many mobile blocks as vertices. We estimate the probability of that residue under independent uniform grain placement with a fixed total.
 
-The [critical-window extension](critical-window.md) proves a Gaussian stabilization law when the total number of grains lies within order $\sqrt n$ of the threshold on an $n$-vertex cycle. It also gives the leading contribution from configurations with exactly $n$ mobile blocks. It applies to every fixed edge multiplicity of at least two. [Technical review record](REVIEW.md)
+For grain densities in a compact subinterval of $(0,\infty)$, the [main theorem](paper/bracelet-ecp.pdf) gives an exponentially small absolute error for approximating every joint block-count and residue probability by the block-count probability divided by $n$. In the [critical window](critical-window.md), the block count equals capacity with probability of order $n^{-1/2}$ and the stabilizing residue accounts for about $1/n$ of that event. Their product gives the explicit $n^{-3/2}$ correction to the exact probability of being strictly below capacity. The theorem applies to any fixed edge multiplicity of at least two and also yields a Gaussian limit for the first nonstabilizing deposit count from an empty cycle.
+
+## Relation to earlier results
+
+- Fey, Levine and Wilson introduced the mobile-pair decomposition of the doubled-edge bracelet. Their Theorem 3.1 establishes the infinite-bracelet critical density (about 2.496608) and the limiting stationary density of the driven dissipative bracelet (2.5). The experiment here fixes the initial total on a finite cycle and keeps every grain in the system. [Fey, Levine and Wilson, Section III](https://doi.org/10.1103/PhysRevE.82.031121)
+- The chip-count criterion away from capacity and the cyclic residue come from existing chip-firing results. Dall'Asta studies periodic orbits on the simple cycle, and Casartelli et al. identify its position sum as a toppling invariant. The argument here uses that invariant to estimate the probability of stabilization under the fixed-total placement law. [Björner, Lovász and Shor](https://lovasz.web.elte.hu/morepapers/chips.pdf) · [Dall'Asta](https://doi.org/10.1103/PhysRevLett.96.058003) · [Casartelli et al., Section 3](https://arxiv.org/pdf/cond-mat/0502208#page=4)
+- For doubled edges each deposit flips the parity at one uniformly chosen site, giving the Ehrenfest urn dynamics. Balaji, Mahmoud and Tong prove a related linear-time Gaussian limit for an interior initial fraction. We derive the empty-start pair-count limit by conditioning Poisson occupancies on the grain total. The joint residue estimate controls the extra arithmetic constraint at capacity. Levine studies the first-failure event on a fixed graph as the initial condition tends to negative infinity. The corollary here uses a growing cycle and an empty initial state. [Balaji, Mahmoud and Tong](https://doi.org/10.1239/jap/1285335413) · [Levine's threshold-state theorem](https://doi.org/10.1007/s00220-014-2216-5)
+
+A targeted literature check on December 13, 2026 compared these sources with research indexed under “bracelet sandpile” and “critical window”, “finite-size stabilization”, and “conditional residue”. In the sources examined, we found no matching fixed-total joint estimate or coefficient for the capacity correction. The [technical review record](REVIEW.md) documents the scope of the existing checks.
 
 ## Papers and follow-up results
 
-The English short paper by **Yingbo Sun (orcarider7)** treats the doubled-edge case. It proves the $n^{-3/2}$ stabilization correction with its explicit coefficient and includes a four-cycle exact count. [Short paper PDF](paper/bracelet-short-paper.pdf) · [LaTeX source](paper/bracelet-short-paper.tex)
-
-The full English preprint proves an exponential bound on the joint law of the residue and block count throughout any compact positive density interval and derives the limiting law of the first failure to stabilize. [Preprint PDF](paper/bracelet-ecp.pdf) · [LaTeX source](paper/bracelet-ecp.tex) · [Independent reproduction](REVIEW.md#independent-reproduction)
+The full English preprint by **Yingbo Sun (orcarider7)** covers arbitrary fixed edge multiplicity of at least two. The companion short paper gives the detailed doubled-edge case and the four-cycle calculation. [Full preprint PDF](paper/bracelet-ecp.pdf) · [Full LaTeX source](paper/bracelet-ecp.tex) · [Short paper PDF](paper/bracelet-short-paper.pdf) · [Short LaTeX source](paper/bracelet-short-paper.tex)
 
 At exactly $2n$ or $3n$ grains, the stabilizing residue is the unique most likely residue conditional on exactly $n$ mobile pairs. This holds for every doubled-edge cycle with $n\ge3$. [Parity endpoint theorem and proof](paper/parity-endpoints.md) · [Exact verification script](check_parity_endpoints.py) · [Technical review](REVIEW.md#parity-endpoints)
 
@@ -48,9 +54,18 @@ For $b=2$ the code compares these two counts at **every** total from $0$ through
 
 ## Run and provenance
 
-Run `python check.py` from this directory with Python 3.8 or later. The script uses only the standard library and reads no external data. It also checks the criterion with edge multiplicities one and three on a triangle. [Verification code](check.py)
+Run these commands from this directory. The Python checks use the standard library and require no external data.
 
-The pair decomposition is due to Fey, Levine and Wilson. General algorithms for firing finite graphs already exist, including the SageMath sandpile implementation. This note supplies a self-contained derivation and exact finite numerical checks for uniform independent deposits. A targeted search did not establish priority for the finite fractions or the small-size comparison. OpenAI Codex drafted the note and implemented both computations. [SageMath sandpile source](https://github.com/sagemath/sage/blob/develop/src/sage/sandpiles/sandpile.py) · [Björner and Lovász, chip-firing on directed graphs](https://doi.org/10.1023/A:1022467132614)
+```sh
+python -B check.py
+python -B check_window.py
+python -B check_parity_endpoints.py
+node reproduce_blind.js
+```
+
+`check.py` compares exact placement counts against direct firing and also checks edge multiplicities one and three on a triangle. `check_window.py` computes the block-count probabilities using the odd-site recurrence. The residue error for large cycles comes from the Fourier bound in the preprint. The JavaScript reproduction verifies the small counts and includes a seeded simulation of the critical window. [Technical review and independent reproduction](REVIEW.md#independent-reproduction)
+
+OpenAI Codex assisted with deriving and checking arguments, preparing the verification code, and drafting the research notes. [Research and review record](REVIEW.md)
 
 ---
 
